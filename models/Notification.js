@@ -5,7 +5,7 @@ const NotificationSchema = new mongoose.Schema({
   sender: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
   type: {
     type: String,
-    enum: ['like', 'comment', 'follow', 'message', 'match', 'system'],
+    enum: ['like', 'comment', 'follow', 'message', 'match', 'review', 'system'],
     required: true,
   },
   post: { type: mongoose.Schema.Types.ObjectId, ref: 'Post' },
