@@ -11,6 +11,7 @@ const UserSchema = new mongoose.Schema({
   gender: { type: String, enum: ['male', 'female', 'non-binary', 'other', 'couple'], required: true },
   interestedIn: [{ type: String, enum: ['male', 'female', 'non-binary', 'other', 'couple'] }],
   dateOfBirth: { type: Date, required: true },
+  partnerDateOfBirth: { type: Date },
   ageVerified: { type: Boolean, default: false },
   profileHeadline: { type: String, default: '' },
   agePreferenceMin: { type: Number, min: 18, max: 99, default: 18 },
@@ -53,6 +54,31 @@ const UserSchema = new mongoose.Schema({
   feedSeedCompletedAt: { type: Date },
   /** Interest-tagged burst posts (one-time) */
   feedInterestBurstAt: { type: Date },
+  
+  // Extended profile fields
+  sexuality: { type: String, default: '' },
+  genderExpression: { type: String, default: '' },
+  ethnicity: { type: String, default: '' },
+  personalityType: { type: String, default: '' },
+  relationshipStatus: { type: String, default: '' },
+  job: { type: String, default: '' },
+  starSign: { type: String, default: '' },
+  nationality: { type: String, default: '' },
+  pronouns: { type: String, default: '' },
+  smoking: { type: String, default: '' },
+  drinking: { type: String, default: '' },
+  drugs: { type: String, default: '' },
+  diet: { type: String, default: '' },
+  exercise: { type: String, default: '' },
+  meetAt: { type: String, default: '' },
+  safeSex: { type: String, default: '' },
+  bodyType: { type: String, default: '' },
+  height: { type: String, default: '' },
+  tattoos: { type: String, default: '' },
+  piercings: { type: String, default: '' },
+  eyeColor: { type: String, default: '' },
+  hairColor: { type: String, default: '' },
+  bodyHair: { type: String, default: '' },
 }, { timestamps: true });
 
 UserSchema.index({ location: '2dsphere' });

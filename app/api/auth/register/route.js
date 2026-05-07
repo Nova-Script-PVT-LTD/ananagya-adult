@@ -34,6 +34,7 @@ export async function POST(req) {
       password,
       gender,
       dateOfBirth,
+      partnerDateOfBirth,
       interestedIn,
       location: rawLocation,
       profileHeadline,
@@ -80,7 +81,7 @@ export async function POST(req) {
 
     const hashed = await bcrypt.hash(password, 12);
 
-    let user = await User.create({
+    const userPayload = {
       username: String(username).trim(),
       email: String(email).toLowerCase().trim(),
       password: hashed,
@@ -102,7 +103,19 @@ export async function POST(req) {
       isOnline: true,
       profileComplete: true,
       termsAcceptedAt: new Date(),
-    });
+    };
+
+    if (gender === 'couple' && partnerDateOfBirth) {
+      const partnerDob = new Date(partnerDateOfBirth);
+      if (!Number.isNaN(partnerDob.getTime())) {
+        const partnerAge = Math.floor((Date.now() - partnerDob.getTime()) / (365.25 * 24 * 60 * 60 * 1000));
+        if (partnerAge >= 18) {
+          userPayload.partnerDateOfBirth = partnerDob;
+        }
+      }
+    }
+
+    let user = await User.create(userPayload);
 
     const payload = { id: user._id, username: user.username, role: user.role };
     const accessToken = signAccessToken(payload);

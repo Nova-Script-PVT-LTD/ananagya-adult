@@ -14,7 +14,7 @@ import {
 } from '@/lib/registrationOptions';
 import { GOOGLE_MAPS_API_KEY } from '@/config/maps';
 
-const TOTAL_STEPS = 12;
+const TOTAL_STEPS = 13;
 const GOOGLE_KEY = GOOGLE_MAPS_API_KEY || '';
 
 function parseDob(day, month, year) {
@@ -39,26 +39,28 @@ export default function RegisterPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  const [memberType, setMemberType] = useState('');
+  const [interestedIn, setInterestedIn] = useState([]);
   const [dobDay, setDobDay] = useState('');
   const [dobMonth, setDobMonth] = useState('');
   const [dobYear, setDobYear] = useState('');
+  const [partnerDobDay, setPartnerDobDay] = useState('');
+  const [partnerDobMonth, setPartnerDobMonth] = useState('');
+  const [partnerDobYear, setPartnerDobYear] = useState('');
   const [email, setEmail] = useState('');
-  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [gender, setGender] = useState('');
-  const [interestedIn, setInterestedIn] = useState([]);
+  const [turnOns, setTurnOns] = useState([]);
+  const [relationshipGoals, setRelationshipGoals] = useState([]);
+  const [username, setUsername] = useState('');
+  const [agePreferenceMin, setAgePreferenceMin] = useState(18);
+  const [agePreferenceMax, setAgePreferenceMax] = useState(50);
+  const [photoFiles, setPhotoFiles] = useState([]);
+  const [photoPreviews, setPhotoPreviews] = useState([]);
+  const [profileHeadline, setProfileHeadline] = useState('');
   const [locationInput, setLocationInput] = useState('');
   const [location, setLocation] = useState(null);
   const [manualCity, setManualCity] = useState('');
   const [manualCountry, setManualCountry] = useState('');
-  const [profileHeadline, setProfileHeadline] = useState('');
-  const [agePreferenceMin, setAgePreferenceMin] = useState(18);
-  const [agePreferenceMax, setAgePreferenceMax] = useState(50);
-  const [turnOns, setTurnOns] = useState([]);
-  const [relationshipGoals, setRelationshipGoals] = useState([]);
-  const [photoFiles, setPhotoFiles] = useState([]);
-  const [photoPreviews, setPhotoPreviews] = useState([]);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [ageConfirmed, setAgeConfirmed] = useState(false);
 
@@ -70,57 +72,66 @@ export default function RegisterPage() {
   const validateStep = (s) => {
     setError('');
     if (s === 1) {
+      if (!memberType) return setError('Select your member type.');
+      return true;
+    }
+    if (s === 2) {
+      if (interestedIn.length === 0) return setError('Select who you are looking for.');
+      return true;
+    }
+    if (s === 3) {
       const dob = parseDob(dobDay, dobMonth, dobYear);
       if (!dob) return setError('Enter a valid date of birth.');
       const age = Math.floor((Date.now() - dob.getTime()) / (365.25 * 24 * 60 * 60 * 1000));
       if (age < 18) return setError('You must be at least 18 years old.');
       if (!ageConfirmed) return setError('Please confirm you are 18 or older.');
+      
+      if (memberType === 'couple') {
+        const partnerDob = parseDob(partnerDobDay, partnerDobMonth, partnerDobYear);
+        if (!partnerDob) return setError('Enter your partner\'s valid date of birth.');
+        const partnerAge = Math.floor((Date.now() - partnerDob.getTime()) / (365.25 * 24 * 60 * 60 * 1000));
+        if (partnerAge < 18) return setError('Your partner must be at least 18 years old.');
+      }
       return true;
     }
-    if (s === 2) {
+    if (s === 4) {
       if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setError('Valid email required.');
-      if (password !== confirmPassword) return setError('Passwords do not match.');
-      if (password.length < 8) return setError('Password must be at least 8 characters.');
       return true;
     }
-    if (s === 3) {
+    if (s === 5) {
+      if (password.length < 6 || password.length > 20) return setError('Password must be between 6-20 characters.');
+      return true;
+    }
+    if (s === 6) {
+      if (turnOns.length === 0) return setError('Select at least one interest.');
+      return true;
+    }
+    if (s === 7) {
+      if (relationshipGoals.length === 0) return setError('Select at least one goal.');
+      return true;
+    }
+    if (s === 8) {
       if (username.trim().length < 3) return setError('Username must be at least 3 characters.');
       if (!/^[a-zA-Z0-9_]+$/.test(username.trim())) return setError('Username: letters, numbers, underscores only.');
       return true;
     }
-    if (s === 4) {
-      if (!gender) return setError('Select how you identify.');
+    if (s === 9) {
+      if (agePreferenceMin > agePreferenceMax) return setError('Minimum age cannot be above maximum.');
+      if (agePreferenceMin < 18 || agePreferenceMax > 99) return setError('Age range must be between 18 and 99.');
       return true;
     }
-    if (s === 5) {
-      if (interestedIn.length === 0) return setError('Select who you are looking for.');
+    if (s === 10) return true;
+    if (s === 11) {
+      if (profileHeadline.trim().length < 10) return setError('Profile headline must be at least 10 characters.');
       return true;
     }
-    if (s === 6) {
+    if (s === 12) {
       if (location?.country) return true;
       if (manualCity.trim() && manualCountry.trim()) return true;
       if (GOOGLE_KEY) return setError('Pick a place from the list or enter city and country below.');
       return setError('Enter your city and country.');
     }
-    if (s === 7) {
-      if (profileHeadline.trim().length < 10) return setError('Profile headline must be at least 10 characters.');
-      return true;
-    }
-    if (s === 8) {
-      if (agePreferenceMin > agePreferenceMax) return setError('Minimum age cannot be above maximum.');
-      if (agePreferenceMin < 18 || agePreferenceMax > 99) return setError('Age range must be between 18 and 99.');
-      return true;
-    }
-    if (s === 9) {
-      if (turnOns.length === 0) return setError('Select at least one interest.');
-      return true;
-    }
-    if (s === 10) {
-      if (relationshipGoals.length === 0) return setError('Select at least one goal.');
-      return true;
-    }
-    if (s === 11) return true;
-    if (s === 12) {
+    if (s === 13) {
       if (!termsAccepted) return setError('You must accept the terms to continue.');
       return true;
     }
@@ -142,6 +153,12 @@ export default function RegisterPage() {
     const dob = parseDob(dobDay, dobMonth, dobYear);
     return dob ? dob.toISOString() : '';
   }, [dobDay, dobMonth, dobYear]);
+
+  const partnerDateOfBirthIso = useMemo(() => {
+    if (memberType !== 'couple') return '';
+    const dob = parseDob(partnerDobDay, partnerDobMonth, partnerDobYear);
+    return dob ? dob.toISOString() : '';
+  }, [memberType, partnerDobDay, partnerDobMonth, partnerDobYear]);
 
   const buildLocationPayload = () => {
     if (location?.country) return location;
@@ -172,16 +189,16 @@ export default function RegisterPage() {
 
   const handleFinalSubmit = async (e) => {
     e.preventDefault();
-    if (validateStep(12) !== true) return;
+    if (validateStep(13) !== true) return;
     setLoading(true);
     setError('');
     try {
       const loc = buildLocationPayload();
-      const { data } = await register({
+      const payload = {
         username: username.trim(),
         email: email.trim(),
         password,
-        gender,
+        gender: memberType,
         dateOfBirth: dateOfBirthIso,
         interestedIn,
         location: loc,
@@ -191,7 +208,13 @@ export default function RegisterPage() {
         turnOns,
         relationshipGoals,
         termsAccepted: true,
-      });
+      };
+      
+      if (memberType === 'couple' && partnerDateOfBirthIso) {
+        payload.partnerDateOfBirth = partnerDateOfBirthIso;
+      }
+      
+      const { data } = await register(payload);
 
       if (photoFiles.length > 0 && data?.accessToken && data?.user?.id) {
         const fd = new FormData();
@@ -232,103 +255,8 @@ export default function RegisterPage() {
             </div>
           )}
 
-          {/* 1 — Date of birth */}
+          {/* Step 1 — Member type */}
           {step === 1 && (
-            <form onSubmit={goNext} className="space-y-4">
-              <h2 className="text-xl font-bold text-gray-900">What&apos;s your date of birth?</h2>
-              <p className="text-sm text-gray-500">You must be at least 18 years old to use this site.</p>
-              <div className="grid grid-cols-3 gap-2">
-                <div>
-                  <label className="block text-xs text-gray-500 mb-1">Day</label>
-                  <input
-                    required
-                    inputMode="numeric"
-                    value={dobDay}
-                    onChange={(e) => setDobDay(e.target.value)}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm"
-                    placeholder="DD"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs text-gray-500 mb-1">Month</label>
-                  <input
-                    required
-                    inputMode="numeric"
-                    value={dobMonth}
-                    onChange={(e) => setDobMonth(e.target.value)}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm"
-                    placeholder="MM"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs text-gray-500 mb-1">Year</label>
-                  <input
-                    required
-                    inputMode="numeric"
-                    value={dobYear}
-                    onChange={(e) => setDobYear(e.target.value)}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm"
-                    placeholder="YYYY"
-                  />
-                </div>
-              </div>
-              <label className="flex items-start gap-2 cursor-pointer">
-                <input type="checkbox" checked={ageConfirmed} onChange={(e) => setAgeConfirmed(e.target.checked)} className="mt-0.5 accent-red-600" />
-                <span className="text-xs text-gray-600">I confirm I am 18 years of age or older.</span>
-              </label>
-              <button type="submit" className="w-full bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold">Next</button>
-            </form>
-          )}
-
-          {/* 2 — Account */}
-          {step === 2 && (
-            <form onSubmit={goNext} className="space-y-4">
-              <h2 className="text-xl font-bold text-gray-900">Account details</h2>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
-                <div className="relative">
-                  <input
-                    type={showPw ? 'text' : 'password'}
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm pr-10"
-                  />
-                  <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
-                    {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Confirm password</label>
-                <input type="password" required value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm" />
-              </div>
-              <div className="flex gap-2">
-                <button type="button" onClick={goBack} className="flex items-center justify-center gap-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm"><ChevronLeft className="w-4 h-4" /> Back</button>
-                <button type="submit" className="flex-1 bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold">Next</button>
-              </div>
-            </form>
-          )}
-
-          {/* 3 — Username */}
-          {step === 3 && (
-            <form onSubmit={goNext} className="space-y-4">
-              <h2 className="text-xl font-bold text-gray-900">Create your username</h2>
-              <p className="text-sm text-gray-500">This is the name that&apos;ll show on your profile.</p>
-              <input required value={username} onChange={(e) => setUsername(e.target.value)} className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm" placeholder="cooluser123" />
-              <div className="flex gap-2">
-                <button type="button" onClick={goBack} className="flex items-center justify-center gap-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm"><ChevronLeft className="w-4 h-4" /> Back</button>
-                <button type="submit" className="flex-1 bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold">Next</button>
-              </div>
-            </form>
-          )}
-
-          {/* 4 — Member type */}
-          {step === 4 && (
             <form onSubmit={goNext} className="space-y-4">
               <h2 className="text-xl font-bold text-gray-900">I am a…</h2>
               <div className="grid grid-cols-1 gap-2">
@@ -336,24 +264,21 @@ export default function RegisterPage() {
                   <button
                     key={value}
                     type="button"
-                    onClick={() => setGender(value)}
+                    onClick={() => setMemberType(value)}
                     className={`py-3 rounded-xl text-sm font-medium border transition-colors ${
-                      gender === value ? 'bg-red-500 text-white border-red-500' : 'border-gray-300 text-gray-800 hover:border-red-400'
+                      memberType === value ? 'bg-red-500 text-white border-red-500' : 'border-gray-300 text-gray-800 hover:border-red-400'
                     }`}
                   >
                     {label}
                   </button>
                 ))}
               </div>
-              <div className="flex gap-2">
-                <button type="button" onClick={goBack} className="flex items-center justify-center gap-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm"><ChevronLeft className="w-4 h-4" /> Back</button>
-                <button type="submit" className="flex-1 bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold">Next</button>
-              </div>
+              <button type="submit" className="w-full bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold">Next</button>
             </form>
           )}
 
-          {/* 5 — Looking for */}
-          {step === 5 && (
+          {/* Step 2 — Looking for */}
+          {step === 2 && (
             <form onSubmit={goNext} className="space-y-4">
               <h2 className="text-xl font-bold text-gray-900">I&apos;m looking for…</h2>
               <p className="text-sm text-gray-500">Select all that apply.</p>
@@ -378,90 +303,145 @@ export default function RegisterPage() {
             </form>
           )}
 
-          {/* 6 — Location */}
+          {/* Step 3 — Date of birth */}
+          {step === 3 && (
+            <form onSubmit={goNext} className="space-y-4">
+              <h2 className="text-xl font-bold text-gray-900">What&apos;s your date of birth?</h2>
+              <p className="text-sm text-gray-500">You must be at least 18 years old to use this site.</p>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">You</label>
+                <div className="grid grid-cols-3 gap-2">
+                  <div>
+                    <label className="block text-xs text-gray-500 mb-1">DD</label>
+                    <input
+                      required
+                      inputMode="numeric"
+                      value={dobDay}
+                      onChange={(e) => setDobDay(e.target.value)}
+                      className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm"
+                      placeholder="DD"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-gray-500 mb-1">MM</label>
+                    <input
+                      required
+                      inputMode="numeric"
+                      value={dobMonth}
+                      onChange={(e) => setDobMonth(e.target.value)}
+                      className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm"
+                      placeholder="MM"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-gray-500 mb-1">YYYY</label>
+                    <input
+                      required
+                      inputMode="numeric"
+                      value={dobYear}
+                      onChange={(e) => setDobYear(e.target.value)}
+                      className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm"
+                      placeholder="YYYY"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {memberType === 'couple' && (
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Your Partner</label>
+                  <div className="grid grid-cols-3 gap-2">
+                    <div>
+                      <label className="block text-xs text-gray-500 mb-1">DD</label>
+                      <input
+                        required
+                        inputMode="numeric"
+                        value={partnerDobDay}
+                        onChange={(e) => setPartnerDobDay(e.target.value)}
+                        className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm"
+                        placeholder="DD"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs text-gray-500 mb-1">MM</label>
+                      <input
+                        required
+                        inputMode="numeric"
+                        value={partnerDobMonth}
+                        onChange={(e) => setPartnerDobMonth(e.target.value)}
+                        className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm"
+                        placeholder="MM"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs text-gray-500 mb-1">YYYY</label>
+                      <input
+                        required
+                        inputMode="numeric"
+                        value={partnerDobYear}
+                        onChange={(e) => setPartnerDobYear(e.target.value)}
+                        className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm"
+                        placeholder="YYYY"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <label className="flex items-start gap-2 cursor-pointer">
+                <input type="checkbox" checked={ageConfirmed} onChange={(e) => setAgeConfirmed(e.target.checked)} className="mt-0.5 accent-red-600" />
+                <span className="text-xs text-gray-600">I confirm I am 18 years of age or older.</span>
+              </label>
+              <div className="flex gap-2">
+                <button type="button" onClick={goBack} className="flex items-center justify-center gap-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm"><ChevronLeft className="w-4 h-4" /> Back</button>
+                <button type="submit" className="flex-1 bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold">Next</button>
+              </div>
+            </form>
+          )}
+
+          {/* Step 4 — Email */}
+          {step === 4 && (
+            <form onSubmit={goNext} className="space-y-4">
+              <h2 className="text-xl font-bold text-gray-900">What&apos;s your email?</h2>
+              <p className="text-xs text-gray-500">This information will not be shared with anyone or displayed on your profile, and will be used as your primary contact for all email notifications.</p>
+              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} 
+                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm" 
+                placeholder="Sign up with email address..." />
+              <div className="flex gap-2">
+                <button type="button" onClick={goBack} className="flex items-center justify-center gap-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm"><ChevronLeft className="w-4 h-4" /> Back</button>
+                <button type="submit" className="flex-1 bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold">Next</button>
+              </div>
+            </form>
+          )}
+
+          {/* Step 5 — Password */}
+          {step === 5 && (
+            <form onSubmit={goNext} className="space-y-4">
+              <h2 className="text-xl font-bold text-gray-900">Create your password</h2>
+              <p className="text-sm text-gray-500">Your password must be between 6 - 20 characters.</p>
+              <div className="relative">
+                <input
+                  type={showPw ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm pr-10"
+                  placeholder="Tap to start typing..."
+                />
+                <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+                  {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+              <div className="flex gap-2">
+                <button type="button" onClick={goBack} className="flex items-center justify-center gap-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm"><ChevronLeft className="w-4 h-4" /> Back</button>
+                <button type="submit" className="flex-1 bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold">Next</button>
+              </div>
+            </form>
+          )}
+
+          {/* Step 6 — Turn ons */}
           {step === 6 && (
-            <form onSubmit={goNext} className="space-y-4">
-              <h2 className="text-xl font-bold text-gray-900">Where are you based?</h2>
-              <p className="text-sm text-gray-500">Choose your closest town or city. We store your country for your profile.</p>
-              <PlacesAutocomplete
-                apiKey={GOOGLE_KEY}
-                value={locationInput}
-                onChange={setLocationInput}
-                onPlaceSelected={onPlaceSelected}
-                manualCity={manualCity}
-                manualCountry={manualCountry}
-                onManualCityChange={setManualCity}
-                onManualCountryChange={setManualCountry}
-              />
-              <p className="text-xs text-gray-400">Once logged in, you can update your location in settings.</p>
-              <div className="flex gap-2">
-                <button type="button" onClick={goBack} className="flex items-center justify-center gap-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm"><ChevronLeft className="w-4 h-4" /> Back</button>
-                <button type="submit" className="flex-1 bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold">Next</button>
-              </div>
-            </form>
-          )}
-
-          {/* 7 — Headline */}
-          {step === 7 && (
-            <form onSubmit={goNext} className="space-y-4">
-              <h2 className="text-xl font-bold text-gray-900">Profile headline</h2>
-              <p className="text-sm text-gray-500">Introduce yourself — no contact details.</p>
-              <textarea
-                required
-                rows={4}
-                value={profileHeadline}
-                onChange={(e) => setProfileHeadline(e.target.value)}
-                maxLength={500}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm"
-                placeholder="Start typing here…"
-              />
-              <p className="text-xs text-gray-400 text-right">{profileHeadline.length}/500 · min 10 characters</p>
-              <div className="flex gap-2">
-                <button type="button" onClick={goBack} className="flex items-center justify-center gap-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm"><ChevronLeft className="w-4 h-4" /> Back</button>
-                <button type="submit" className="flex-1 bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold">Next</button>
-              </div>
-            </form>
-          )}
-
-          {/* 8 — Age range */}
-          {step === 8 && (
-            <form onSubmit={goNext} className="space-y-4">
-              <h2 className="text-xl font-bold text-gray-900">I want to meet people aged between</h2>
-              <div className="flex items-center gap-4">
-                <div className="flex-1">
-                  <label className="block text-xs text-gray-500 mb-1">Min</label>
-                  <input
-                    type="number"
-                    min={18}
-                    max={99}
-                    value={agePreferenceMin}
-                    onChange={(e) => setAgePreferenceMin(parseInt(e.target.value, 10) || 18)}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm"
-                  />
-                </div>
-                <span className="pt-6 text-gray-400">—</span>
-                <div className="flex-1">
-                  <label className="block text-xs text-gray-500 mb-1">Max</label>
-                  <input
-                    type="number"
-                    min={18}
-                    max={99}
-                    value={agePreferenceMax}
-                    onChange={(e) => setAgePreferenceMax(parseInt(e.target.value, 10) || 99)}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm"
-                  />
-                </div>
-              </div>
-              <p className="text-xs text-gray-500">You can edit preferences later in your profile.</p>
-              <div className="flex gap-2">
-                <button type="button" onClick={goBack} className="flex items-center justify-center gap-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm"><ChevronLeft className="w-4 h-4" /> Back</button>
-                <button type="submit" className="flex-1 bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold">Next</button>
-              </div>
-            </form>
-          )}
-
-          {/* 9 — Turn ons */}
-          {step === 9 && (
             <form onSubmit={goNext} className="space-y-4">
               <h2 className="text-xl font-bold text-gray-900">Some of my &quot;turn ons&quot; are…</h2>
               <p className="text-sm text-gray-500">Select all that apply.</p>
@@ -486,8 +466,8 @@ export default function RegisterPage() {
             </form>
           )}
 
-          {/* 10 — Hoping to find */}
-          {step === 10 && (
+          {/* Step 7 — Hoping to find */}
+          {step === 7 && (
             <form onSubmit={goNext} className="space-y-4">
               <h2 className="text-xl font-bold text-gray-900">I&apos;m hoping to find…</h2>
               <p className="text-sm text-gray-500">Select all that apply.</p>
@@ -512,22 +492,73 @@ export default function RegisterPage() {
             </form>
           )}
 
-          {/* 11 — Photos */}
-          {step === 11 && (
+          {/* Step 8 — Username */}
+          {step === 8 && (
+            <form onSubmit={goNext} className="space-y-4">
+              <h2 className="text-xl font-bold text-gray-900">Create your username</h2>
+              <p className="text-sm text-gray-500">This is the name that&apos;ll show on your profile, so it&apos;s best not to include anything too personal.</p>
+              <input required value={username} onChange={(e) => setUsername(e.target.value)} 
+                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm" 
+                placeholder="novascript23" />
+              <div className="flex gap-2">
+                <button type="button" onClick={goBack} className="flex items-center justify-center gap-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm"><ChevronLeft className="w-4 h-4" /> Back</button>
+                <button type="submit" className="flex-1 bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold">Next</button>
+              </div>
+            </form>
+          )}
+
+          {/* Step 9 — Age range */}
+          {step === 9 && (
+            <form onSubmit={goNext} className="space-y-4">
+              <h2 className="text-xl font-bold text-gray-900">I want to meet people aged between:</h2>
+              <div className="flex items-center gap-4">
+                <div className="flex-1">
+                  <input
+                    type="number"
+                    min={18}
+                    max={99}
+                    value={agePreferenceMin}
+                    onChange={(e) => setAgePreferenceMin(parseInt(e.target.value, 10) || 18)}
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm text-center"
+                  />
+                </div>
+                <div className="flex-1">
+                  <input
+                    type="number"
+                    min={18}
+                    max={99}
+                    value={agePreferenceMax}
+                    onChange={(e) => setAgePreferenceMax(parseInt(e.target.value, 10) || 99)}
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm text-center"
+                  />
+                </div>
+              </div>
+              <p className="text-xs text-gray-500">Once logged in, you can edit your preferences whenever you like!</p>
+              <div className="flex gap-2">
+                <button type="button" onClick={goBack} className="flex items-center justify-center gap-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm"><ChevronLeft className="w-4 h-4" /> Back</button>
+                <button type="submit" className="flex-1 bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold">Next</button>
+              </div>
+            </form>
+          )}
+
+          {/* Step 10 — Photos */}
+          {step === 10 && (
             <form onSubmit={goNext} className="space-y-4">
               <h2 className="text-xl font-bold text-gray-900">Your profile photos</h2>
-              <p className="text-sm text-gray-500">Optional now — add at least one to stand out. You can upload more later.</p>
-              <div className="flex flex-wrap gap-2">
+              <p className="text-sm text-gray-500">Add at least one photo to get started.<br />The more you add, the more you&apos;ll stand out!</p>
+              <div className="grid grid-cols-2 gap-2">
                 {photoPreviews.map((src, i) => (
-                  <div key={src} className="relative w-20 h-20 rounded-lg overflow-hidden border border-red-100">
+                  <div key={src} className="relative aspect-square rounded-lg overflow-hidden border border-red-100">
                     <img src={src} alt="" className="w-full h-full object-cover" />
-                    <button type="button" onClick={() => removePhoto(i)} className="absolute top-0.5 right-0.5 w-5 h-5 bg-black/60 text-white rounded-full text-xs">×</button>
+                    <button type="button" onClick={() => removePhoto(i)} className="absolute top-1 right-1 w-6 h-6 bg-black/60 text-white rounded-full text-sm">×</button>
                   </div>
                 ))}
-                <label className="w-20 h-20 rounded-lg border-2 border-dashed border-red-200 flex items-center justify-center cursor-pointer hover:bg-red-50 text-red-400 text-2xl">
-                  +
-                  <input type="file" accept="image/*" multiple className="hidden" onChange={handlePhotoChange} />
-                </label>
+                {photoPreviews.length < 4 && (
+                  <label className="aspect-square rounded-lg border-2 border-dashed border-red-200 flex items-center justify-center cursor-pointer hover:bg-red-50 text-red-400 text-3xl">
+                    +
+                    <input type="file" accept="image/*" multiple className="hidden" onChange={handlePhotoChange} />
+                  </label>
+                )}
               </div>
               <div className="flex gap-2">
                 <button type="button" onClick={goBack} className="flex items-center justify-center gap-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm"><ChevronLeft className="w-4 h-4" /> Back</button>
@@ -536,16 +567,71 @@ export default function RegisterPage() {
             </form>
           )}
 
-          {/* 12 — Terms */}
+          {/* Step 11 — Headline */}
+          {step === 11 && (
+            <form onSubmit={goNext} className="space-y-4">
+              <h2 className="text-xl font-bold text-gray-900">Profile headline</h2>
+              <p className="text-sm text-gray-500">Keep everyone informed and safe! Please note that you won&apos;t be able to complete your profile if you button bash or include any contact details.</p>
+              <textarea
+                required
+                rows={4}
+                value={profileHeadline}
+                onChange={(e) => setProfileHeadline(e.target.value)}
+                maxLength={500}
+                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm"
+                placeholder="Start typing here…"
+              />
+              <p className="text-xs text-gray-400 text-right">{profileHeadline.length}/500</p>
+              <div className="flex gap-2">
+                <button type="button" onClick={goBack} className="flex items-center justify-center gap-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm"><ChevronLeft className="w-4 h-4" /> Back</button>
+                <button type="submit" className="flex-1 bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold">Next</button>
+              </div>
+            </form>
+          )}
+
+          {/* Step 12 — Location */}
           {step === 12 && (
+            <form onSubmit={goNext} className="space-y-4">
+              <h2 className="text-xl font-bold text-gray-900">Where are you based?</h2>
+              <p className="text-sm text-gray-500">Choose your closest town or city. We store your country for your profile.</p>
+              <PlacesAutocomplete
+                apiKey={GOOGLE_KEY}
+                value={locationInput}
+                onChange={setLocationInput}
+                onPlaceSelected={onPlaceSelected}
+                manualCity={manualCity}
+                manualCountry={manualCountry}
+                onManualCityChange={setManualCity}
+                onManualCountryChange={setManualCountry}
+              />
+              <p className="text-xs text-gray-400">Once logged in, you can update your location in settings.</p>
+              <div className="flex gap-2">
+                <button type="button" onClick={goBack} className="flex items-center justify-center gap-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm"><ChevronLeft className="w-4 h-4" /> Back</button>
+                <button type="submit" className="flex-1 bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold">Next</button>
+              </div>
+            </form>
+          )}
+
+          {/* Step 13 — Terms */}
+          {step === 13 && (
             <form onSubmit={handleFinalSubmit} className="space-y-4">
               <h2 className="text-xl font-bold text-gray-900">Protecting your privacy</h2>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                Your information should be genuine. You can edit or remove your profile anytime.
-                By creating an account you agree to our{' '}
-                <Link href="/terms" className="text-red-600 hover:underline">Terms</Link>
+              <div className="bg-gray-50 rounded-lg p-4 text-sm text-gray-700 space-y-2">
+                <p className="font-semibold">Summary of Terms and Conditions</p>
+                <ul className="list-disc list-inside space-y-1 text-xs">
+                  <li>The information you provide must be genuine.</li>
+                  <li>You must treat others users with respect.</li>
+                  <li>No paid or commercial services.</li>
+                  <li>We protect your privacy and contact details.</li>
+                  <li>You can edit or remove your profile at any time.</li>
+                  <li>Your profile will be visible to members of dating sites operated by us.</li>
+                </ul>
+              </div>
+              <p className="text-xs text-gray-600">
+                By tapping &apos;Enter&apos;, you agree to our{' '}
+                <Link href="/terms-and-conditions" className="text-red-600 hover:underline">Terms & Conditions</Link>
                 {' '}and{' '}
-                <Link href="/privacy" className="text-red-600 hover:underline">Privacy Policy</Link>.
+                <Link href="/privacy-policy" className="text-red-600 hover:underline">Content Policy</Link>.
               </p>
               <label className="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} className="mt-0.5 accent-red-600" />
@@ -554,7 +640,7 @@ export default function RegisterPage() {
               <div className="flex gap-2">
                 <button type="button" onClick={goBack} className="flex items-center justify-center gap-1 px-4 py-2.5 border border-gray-300 rounded-lg text-sm"><ChevronLeft className="w-4 h-4" /> Back</button>
                 <button type="submit" disabled={loading} className="flex-1 bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold disabled:opacity-60">
-                  {loading ? 'Creating…' : 'Create account'}
+                  {loading ? 'Creating…' : 'Enter'}
                 </button>
               </div>
             </form>

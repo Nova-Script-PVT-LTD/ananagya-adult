@@ -298,6 +298,157 @@ export default function ProfilePage() {
 
           {profile.bio && <p className="mt-3 text-gray-700 text-sm leading-relaxed max-w-xl">{profile.bio}</p>}
 
+          {/* Extended Profile Details */}
+          {(profile.sexuality || profile.genderExpression || profile.ethnicity || profile.personalityType ||
+            profile.relationshipStatus || profile.job || profile.starSign || profile.nationality ||
+            profile.pronouns || profile.smoking || profile.drinking || profile.drugs || profile.diet ||
+            profile.exercise || profile.meetAt || profile.safeSex || profile.bodyType || profile.height ||
+            profile.tattoos || profile.piercings || profile.eyeColor || profile.hairColor || profile.bodyHair) && (
+            <div className="mt-4 pt-4 border-t border-red-50">
+              <h3 className="text-sm font-bold text-gray-900 mb-3">Profile Details</h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 text-sm">
+                {profile.sexuality && (
+                  <div>
+                    <span className="text-gray-500">Sexuality:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.sexuality}</span>
+                  </div>
+                )}
+                {profile.genderExpression && (
+                  <div>
+                    <span className="text-gray-500">Gender Expression:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.genderExpression}</span>
+                  </div>
+                )}
+                {profile.ethnicity && (
+                  <div>
+                    <span className="text-gray-500">Ethnicity:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.ethnicity}</span>
+                  </div>
+                )}
+                {profile.personalityType && (
+                  <div>
+                    <span className="text-gray-500">Personality:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.personalityType}</span>
+                  </div>
+                )}
+                {profile.relationshipStatus && (
+                  <div>
+                    <span className="text-gray-500">Status:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.relationshipStatus}</span>
+                  </div>
+                )}
+                {profile.job && (
+                  <div>
+                    <span className="text-gray-500">Job:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.job}</span>
+                  </div>
+                )}
+                {profile.starSign && (
+                  <div>
+                    <span className="text-gray-500">Star Sign:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.starSign}</span>
+                  </div>
+                )}
+                {profile.nationality && (
+                  <div>
+                    <span className="text-gray-500">Nationality:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.nationality}</span>
+                  </div>
+                )}
+                {profile.pronouns && (
+                  <div>
+                    <span className="text-gray-500">Pronouns:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.pronouns}</span>
+                  </div>
+                )}
+                {profile.smoking && (
+                  <div>
+                    <span className="text-gray-500">Smoking:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.smoking}</span>
+                  </div>
+                )}
+                {profile.drinking && (
+                  <div>
+                    <span className="text-gray-500">Drinking:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.drinking}</span>
+                  </div>
+                )}
+                {profile.drugs && (
+                  <div>
+                    <span className="text-gray-500">Drugs:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.drugs}</span>
+                  </div>
+                )}
+                {profile.diet && (
+                  <div>
+                    <span className="text-gray-500">Diet:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.diet}</span>
+                  </div>
+                )}
+                {profile.exercise && (
+                  <div>
+                    <span className="text-gray-500">Exercise:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.exercise}</span>
+                  </div>
+                )}
+                {profile.meetAt && (
+                  <div>
+                    <span className="text-gray-500">Meet At:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.meetAt}</span>
+                  </div>
+                )}
+                {profile.safeSex && (
+                  <div>
+                    <span className="text-gray-500">Safe Sex:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.safeSex}</span>
+                  </div>
+                )}
+                {profile.bodyType && (
+                  <div>
+                    <span className="text-gray-500">Body Type:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.bodyType}</span>
+                  </div>
+                )}
+                {profile.height && (
+                  <div>
+                    <span className="text-gray-500">Height:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.height}</span>
+                  </div>
+                )}
+                {profile.tattoos && (
+                  <div>
+                    <span className="text-gray-500">Tattoos:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.tattoos}</span>
+                  </div>
+                )}
+                {profile.piercings && (
+                  <div>
+                    <span className="text-gray-500">Piercings:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.piercings}</span>
+                  </div>
+                )}
+                {profile.eyeColor && (
+                  <div>
+                    <span className="text-gray-500">Eye Color:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.eyeColor}</span>
+                  </div>
+                )}
+                {profile.hairColor && (
+                  <div>
+                    <span className="text-gray-500">Hair Color:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.hairColor}</span>
+                  </div>
+                )}
+                {profile.bodyHair && (
+                  <div>
+                    <span className="text-gray-500">Body Hair:</span>
+                    <span className="ml-1 text-gray-900 font-medium">{profile.bodyHair}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
           {interests.length > 0 && (
             <div className="flex flex-wrap gap-2 mt-3">
               {interests.map((interest) => (

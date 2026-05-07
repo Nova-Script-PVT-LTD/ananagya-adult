@@ -51,11 +51,14 @@ function LandingPage() {
         <div className="max-w-6xl mx-auto px-4 py-16 w-full">
           <div className="max-w-2xl">
             <h1 className="text-4xl md:text-6xl font-extrabold mb-6">
-              Anangaya - Adult Dating in <span className="text-red-500">Sri Lanka</span>
+              Anangaya <span className="text-red-500">The Art of Desire</span>
             </h1>
-            <p className="text-lg text-gray-200 mb-8">
-              The ultimate platform where members and clients connect seamlessly. Explore by category
-              and reach a wider audience with confidence.
+            <p className="text-lg text-gray-200 mb-8 leading-relaxed">
+              Step into a world where boundaries fade and connections come alive.
+              <br />
+              Meet open-minded couples and individuals who value trust, discretion, and unforgettable experiences.
+              <br />
+              Your journey beyond ordinary starts here.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/register" className="px-6 py-3 rounded-full bg-red-600 hover:bg-red-700 font-semibold">

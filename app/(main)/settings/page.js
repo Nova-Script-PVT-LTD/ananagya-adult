@@ -14,6 +14,11 @@ export default function SettingsPage() {
   const [form, setForm] = useState({
     displayName: '', bio: '', lookingFor: '', interests: '', profileHeadline: '',
     agePreferenceMin: 18, agePreferenceMax: 99, turnOns: '', relationshipGoals: '',
+    sexuality: '', genderExpression: '', ethnicity: '', personalityType: '',
+    relationshipStatus: '', job: '', starSign: '', nationality: '', pronouns: '',
+    smoking: '', drinking: '', drugs: '', diet: '', exercise: '', meetAt: '',
+    safeSex: '', bodyType: '', height: '', tattoos: '', piercings: '',
+    eyeColor: '', hairColor: '', bodyHair: '',
   });
   const [locInput, setLocInput] = useState('');
   const [locationDraft, setLocationDraft] = useState(null);
@@ -46,6 +51,29 @@ export default function SettingsPage() {
       agePreferenceMax: d.agePreferenceMax ?? 99,
       turnOns: (d.turnOns || []).join(', '),
       relationshipGoals: (d.relationshipGoals || []).join(', '),
+      sexuality: d.sexuality || '',
+      genderExpression: d.genderExpression || '',
+      ethnicity: d.ethnicity || '',
+      personalityType: d.personalityType || '',
+      relationshipStatus: d.relationshipStatus || '',
+      job: d.job || '',
+      starSign: d.starSign || '',
+      nationality: d.nationality || '',
+      pronouns: d.pronouns || '',
+      smoking: d.smoking || '',
+      drinking: d.drinking || '',
+      drugs: d.drugs || '',
+      diet: d.diet || '',
+      exercise: d.exercise || '',
+      meetAt: d.meetAt || '',
+      safeSex: d.safeSex || '',
+      bodyType: d.bodyType || '',
+      height: d.height || '',
+      tattoos: d.tattoos || '',
+      piercings: d.piercings || '',
+      eyeColor: d.eyeColor || '',
+      hairColor: d.hairColor || '',
+      bodyHair: d.bodyHair || '',
     });
     const L = d.location;
     if (L && (L.country || L.city)) {
@@ -114,6 +142,29 @@ export default function SettingsPage() {
       fd.append('agePreferenceMax', String(form.agePreferenceMax));
       fd.append('turnOns', form.turnOns);
       fd.append('relationshipGoals', form.relationshipGoals);
+      fd.append('sexuality', form.sexuality);
+      fd.append('genderExpression', form.genderExpression);
+      fd.append('ethnicity', form.ethnicity);
+      fd.append('personalityType', form.personalityType);
+      fd.append('relationshipStatus', form.relationshipStatus);
+      fd.append('job', form.job);
+      fd.append('starSign', form.starSign);
+      fd.append('nationality', form.nationality);
+      fd.append('pronouns', form.pronouns);
+      fd.append('smoking', form.smoking);
+      fd.append('drinking', form.drinking);
+      fd.append('drugs', form.drugs);
+      fd.append('diet', form.diet);
+      fd.append('exercise', form.exercise);
+      fd.append('meetAt', form.meetAt);
+      fd.append('safeSex', form.safeSex);
+      fd.append('bodyType', form.bodyType);
+      fd.append('height', form.height);
+      fd.append('tattoos', form.tattoos);
+      fd.append('piercings', form.piercings);
+      fd.append('eyeColor', form.eyeColor);
+      fd.append('hairColor', form.hairColor);
+      fd.append('bodyHair', form.bodyHair);
       if (avatarFile) fd.append('avatar', avatarFile);
       if (coverFile) fd.append('coverPhoto', coverFile);
 
@@ -371,6 +422,152 @@ export default function SettingsPage() {
                 className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300 resize-none"
                 placeholder="Relationship goals, comma separated" />
             </div>
+
+            {/* Extended Profile Details */}
+            <div className="pt-4 border-t border-gray-200">
+              <h3 className="text-lg font-bold text-gray-900 mb-4">Profile Details</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Sexuality</label>
+                  <input value={form.sexuality} onChange={(e) => setForm({ ...form, sexuality: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. Straight, Gay, Bisexual" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Gender Expression</label>
+                  <input value={form.genderExpression} onChange={(e) => setForm({ ...form, genderExpression: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. Masculine, Feminine" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Ethnicity</label>
+                  <input value={form.ethnicity} onChange={(e) => setForm({ ...form, ethnicity: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="Your ethnicity" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Personality Type</label>
+                  <input value={form.personalityType} onChange={(e) => setForm({ ...form, personalityType: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. INTJ, Extrovert" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Relationship Status</label>
+                  <input value={form.relationshipStatus} onChange={(e) => setForm({ ...form, relationshipStatus: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. Single, In a relationship" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Job</label>
+                  <input value={form.job} onChange={(e) => setForm({ ...form, job: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="Your occupation" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Star Sign</label>
+                  <input value={form.starSign} onChange={(e) => setForm({ ...form, starSign: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. Aries, Leo" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Nationality</label>
+                  <input value={form.nationality} onChange={(e) => setForm({ ...form, nationality: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="Your nationality" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Pronouns</label>
+                  <input value={form.pronouns} onChange={(e) => setForm({ ...form, pronouns: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. He/Him, She/Her, They/Them" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Smoking</label>
+                  <input value={form.smoking} onChange={(e) => setForm({ ...form, smoking: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. Never, Occasionally, Regularly" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Drinking</label>
+                  <input value={form.drinking} onChange={(e) => setForm({ ...form, drinking: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. Never, Socially, Regularly" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Drugs</label>
+                  <input value={form.drugs} onChange={(e) => setForm({ ...form, drugs: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. Never, Occasionally" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Diet</label>
+                  <input value={form.diet} onChange={(e) => setForm({ ...form, diet: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. Vegan, Vegetarian, Omnivore" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Exercise</label>
+                  <input value={form.exercise} onChange={(e) => setForm({ ...form, exercise: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. Daily, Weekly, Rarely" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Meet At</label>
+                  <input value={form.meetAt} onChange={(e) => setForm({ ...form, meetAt: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. My place, Your place, Public" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Safe Sex</label>
+                  <input value={form.safeSex} onChange={(e) => setForm({ ...form, safeSex: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. Always, Sometimes" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Body Type</label>
+                  <input value={form.bodyType} onChange={(e) => setForm({ ...form, bodyType: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. Athletic, Average, Curvy" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Height</label>
+                  <input value={form.height} onChange={(e) => setForm({ ...form, height: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. 5'10&quot;, 178cm" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Tattoos</label>
+                  <input value={form.tattoos} onChange={(e) => setForm({ ...form, tattoos: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. None, Few, Many" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Piercings</label>
+                  <input value={form.piercings} onChange={(e) => setForm({ ...form, piercings: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. None, Ears, Multiple" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Eye Color</label>
+                  <input value={form.eyeColor} onChange={(e) => setForm({ ...form, eyeColor: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. Brown, Blue, Green" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Hair Color</label>
+                  <input value={form.hairColor} onChange={(e) => setForm({ ...form, hairColor: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. Black, Blonde, Brown" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Body Hair</label>
+                  <input value={form.bodyHair} onChange={(e) => setForm({ ...form, bodyHair: e.target.value })}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g. Natural, Trimmed, Shaved" />
+                </div>
+              </div>
+            </div>
+
             <button type="submit" disabled={loading}
               className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-xl font-semibold hover:from-red-600 hover:to-red-700 disabled:opacity-60 transition-all shadow-sm">
               {saved ? <CheckCircle className="w-4 h-4" /> : <Save className="w-4 h-4" />}

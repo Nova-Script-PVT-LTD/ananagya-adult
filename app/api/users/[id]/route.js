@@ -65,7 +65,12 @@ export async function PATCH(req, { params }) {
         update.coverPhoto = await saveUploadedFile(coverFile, 'covers');
       }
 
-      const textFields = ['displayName', 'bio', 'lookingFor', 'profileHeadline'];
+      const textFields = ['displayName', 'bio', 'lookingFor', 'profileHeadline',
+        'sexuality', 'genderExpression', 'ethnicity', 'personalityType',
+        'relationshipStatus', 'job', 'starSign', 'nationality', 'pronouns',
+        'smoking', 'drinking', 'drugs', 'diet', 'exercise', 'meetAt',
+        'safeSex', 'bodyType', 'height', 'tattoos', 'piercings',
+        'eyeColor', 'hairColor', 'bodyHair'];
       for (const f of textFields) {
         const val = formData.get(f);
         if (val !== null) update[f] = val;
@@ -107,6 +112,11 @@ export async function PATCH(req, { params }) {
       const allowed = [
         'displayName', 'bio', 'lookingFor', 'interests', 'profileHeadline',
         'agePreferenceMin', 'agePreferenceMax', 'turnOns', 'relationshipGoals', 'interestedIn',
+        'sexuality', 'genderExpression', 'ethnicity', 'personalityType',
+        'relationshipStatus', 'job', 'starSign', 'nationality', 'pronouns',
+        'smoking', 'drinking', 'drugs', 'diet', 'exercise', 'meetAt',
+        'safeSex', 'bodyType', 'height', 'tattoos', 'piercings',
+        'eyeColor', 'hairColor', 'bodyHair',
       ];
       for (const key of allowed) {
         if (bodyJson[key] !== undefined) update[key] = bodyJson[key];
